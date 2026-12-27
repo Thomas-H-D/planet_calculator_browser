@@ -1,0 +1,110 @@
+// ==========================================================================
+// 1. DATA STRUCTURES (Ported from your Ruby Hash models)
+// ==========================================================================
+const PLANETS = {
+  Mercury: 0.39, Venus: 0.72, Earth: 1.00, Mars: 1.52,
+  Jupiter: 5.20, Saturn: 9.58, Uranus: 19.22, Neptune: 30.05, Pluto: 39.48
+};
+
+const GROUPINGS = {
+  terrestrial_trio: ["Mercury", "Venus", "Earth"],
+  asteroid_border: ["Mars", "Jupiter"],
+  deep_space_duo: ["Uranus", "Neptune"],
+  the_outer_limits: ["Saturn", "Pluto"]
+};
+
+// ==========================================================================
+// 2. DOM ELEMENT TARGETS
+// ==========================================================================
+const choice1Select = document.getElementById("choice1");
+const choice2Select = document.getElementById("choice2");
+const calculateBtn  = document.getElementById("calculate-btn");
+const resultBox     = document.getElementById("result-box");
+const resultTitle   = document.getElementById("result-title");
+const resultValue   = document.getElementById("result-value");
+
+// Helper function to turn "terrestrial_trio" into "Terrestrial Trio"
+function formatLabel(key) {
+  return key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+// ==========================================================================
+// 3. INITIALIZATION: Populate Dropdowns Automatically on Page Load
+// ==========================================================================
+function populateMenus() {
+  // Combine all choices into a single layout list for the selectors
+  const groupKeys = Object.keys(GROUPINGS);
+  const planetKeys = Object.keys(PLANETS);
+
+  // Add the astronomical combination groups first
+  groupKeys.forEach(group => {
+    const formattedName = formatLabel(group);
+
+    const option1 = new Option(`🌌 Group: ${formattedName}`, group);
+    const option2 = new Option(`🌌 Group: ${formattedName}`, group);
+    choice1Select.add(option1);
+    choice2Select.add(option2);
+  });
+
+  // Add individual standalone planets
+  planetKeys.forEach(planet => {
+    const option1 = new Option(`🪐 Planet: ${planet}`, planet);
+    const option2 = new Option(`🪐 Planet: ${planet}`, planet);
+    choice1Select.add(option1);
+    choice2Select.add(option2);
+  });
+}
+
+// ==========================================================================
+// 4. MATHEMATICAL CALCULATION LOGIC
+// ==========================================================================
+
+// Helper function to resolve the value of an input (sums up groups, returns planet floats)
+function getDistanceValue(selection) {
+  if (GROUPINGS[selection]) {
+    // JavaScript alternative to Ruby's .sum array loop method
+    return GROUPINGS[selection].reduce((total, planet) => total + PLANETS[planet], 0);
+  } else if (PLANETS[selection]) {
+    return PLANETS[selection];
+  }
+  return null;
+}
+
+// Main execution process triggered by the UI button click
+function launchCalculation() {
+  const val1 = choice1Select.value;
+  const val2 = choice2Select.value;
+
+  // Guard clause: Ensure at least an origin option is picked
+  if (!val1) {
+    alert("Please select at least an Origin configuration first!");
+    return;
+  }
+
+  const dist1 = getDistanceValue(val1);
+  const label1 = formatLabel(val1);
+
+  if (!val2) {
+    // Mode 1: Single item query mode
+    resultTitle.innerText = `Distance for ${label1}`;
+    resultValue.innerText = `${dist1.toFixed(2)} AU`;
+  } else {
+    // Mode 2: Absolute distance BETWEEN two selections
+    const dist2 = getDistanceValue(val2);
+    const label2 = formatLabel(val2);
+    const absoluteDifference = Math.abs(dist1 - dist2);
+
+    resultTitle.innerText = `Distance from ${label1} to ${label2}`;
+    // .toFixed(2) solves that weird floating point precision bug automatically!
+    resultValue.innerText = `${absoluteDifference.toFixed(2)} AU`;
+  }
+
+  // Make the hidden result window visible smoothly on the layout grid
+  resultBox.classList.remove("hidden");
+}
+
+// ==========================================================================
+// 5. EVENT LISTENERS
+// ==========================================================================
+document.addEventListener("DOMContentLoaded", populateMenus);
+calculateBtn.addEventListener("click", launchCalculation);

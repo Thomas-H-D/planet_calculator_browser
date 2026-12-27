@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic Distance Calculator</title>
+  <!-- stylesheet here, JavaScript at the bottom of the html -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Main Dashboard Container -->
+  <main>
+
+    <!-- Header -->
+    <header>
+      <h1>
+        Cosmic Distance Calculator 🚀
+      </h1>
+      <p>Calculate absolute planetary distances in Astronomical Units (AU)</p>
+    </header>
+
+    <!-- Interactive Form -->
+    <section>
+
+      <!-- Selection 1 -->
+      <div class="form-group">
+        <label for="choice1">
+          Origin (Planet or Group)
+        </label>
+        <select id="choice1">
+          <option value="">-- Select First Option --</option>
+          <!-- JavaScript or Rails will dynamically inject the planet options here -->
+        </select>
+      </div>
+
+      <!-- Selection 2 -->
+      <div class="form-group">
+        <label for="choice2">
+          Destination (Optional)
+        </label>
+        <select id="choice2">
+          <option value="">-- Select Second Option (or leave blank) --</option>
+          <!-- Options will go here too -->
+        </select>
+      </div>
+
+      <!-- Action Button -->
+      <button id="calculate-btn">
+        Launch Calculation
+      </button>
+
+    </section>
+
+    <!-- Calculation Outputs -->
+    <footer class="hidden" id="result-box">
+      <div class="result-display">
+        <p id="result-title">Calculation Result</p>
+        <p id="result-value">0.00 AU</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Connect your script file here -->
+  <script src="app.js"></script>
+</body>
+</html>
