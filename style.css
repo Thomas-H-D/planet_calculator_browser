@@ -172,3 +172,9 @@ footer {
   color: #22d3ee;
   margin-top: 4px;
 }
+
+#result-light-time {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}

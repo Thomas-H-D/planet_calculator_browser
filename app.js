@@ -22,10 +22,21 @@ const calculateBtn  = document.getElementById("calculate-btn");
 const resultBox     = document.getElementById("result-box");
 const resultTitle   = document.getElementById("result-title");
 const resultValue   = document.getElementById("result-value");
+const resultLightTime = document.getElementById("result-light-time");
 
 // Helper function to turn "terrestrial_trio" into "Terrestrial Trio"
 function formatLabel(key) {
   return key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+// Helper function to turn AU into a crisp "Xm Ys" light-time string
+function formatLightTime(au) {
+  const LIGHT_MINUTES_PER_AU = 8.3167;
+  const totalSeconds = Math.round(au * LIGHT_MINUTES_PER_AU * 60);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  return `≈ ${minutes}m ${seconds}s light-time`;
 }
 
 // ==========================================================================
@@ -88,6 +99,7 @@ function launchCalculation() {
     // Mode 1: Single item query mode
     resultTitle.innerText = `Distance for ${label1}`;
     resultValue.innerText = `${dist1.toFixed(2)} AU`;
+    resultLightTime.innerText = formatLightTime(dist1);
   } else {
     // Mode 2: Absolute distance BETWEEN two selections
     const dist2 = getDistanceValue(val2);
@@ -95,8 +107,9 @@ function launchCalculation() {
     const absoluteDifference = Math.abs(dist1 - dist2);
 
     resultTitle.innerText = `Distance from ${label1} to ${label2}`;
-    // .toFixed(2) solves that weird floating point precision bug automatically!
+    // .toFixed(2) solves that weird floating point precision bug automatically
     resultValue.innerText = `${absoluteDifference.toFixed(2)} AU`;
+    resultLightTime.innerText = formatLightTime(absoluteDifference);
   }
 
   // Make the hidden result window visible smoothly on the layout grid
