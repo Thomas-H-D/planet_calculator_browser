@@ -23,6 +23,8 @@ const resultBox     = document.getElementById("result-box");
 const resultTitle   = document.getElementById("result-title");
 const resultValue   = document.getElementById("result-value");
 const resultLightTime = document.getElementById("result-light-time");
+const distanceBarFill  = document.getElementById("distance-bar-fill");
+const distanceBarLabel = document.getElementById("distance-bar-label");
 
 // Helper function to turn "terrestrial_trio" into "Terrestrial Trio"
 function formatLabel(key) {
@@ -37,6 +39,22 @@ function formatLightTime(au) {
   const seconds = totalSeconds % 60;
 
   return `≈ ${minutes}m ${seconds}s light-time`;
+}
+
+// Helper function to update the visual distance bar compared to Pluto
+function updateDistanceBar(au) {
+  const PLUTO_AU = PLANETS.Pluto; // 39.48 AU
+  const rawPercent = (au / PLUTO_AU) * 100;
+  // Cap the visual bar width at 100% so big group sums don't spill out!
+  const cappedWidth = Math.min(rawPercent, 100);
+
+  distanceBarFill.style.width = `${cappedWidth}%`;
+
+  if (rawPercent > 100) {
+    distanceBarLabel.innerText = `${rawPercent.toFixed(0)}% of Pluto's orbit (beyond Pluto! 🌌)`;
+  } else {
+    distanceBarLabel.innerText = `${rawPercent.toFixed(1)}% of Pluto's orbit (${PLUTO_AU} AU)`;
+  }
 }
 
 // ==========================================================================
@@ -100,6 +118,7 @@ function launchCalculation() {
     resultTitle.innerText = `Distance for ${label1}`;
     resultValue.innerText = `${dist1.toFixed(2)} AU`;
     resultLightTime.innerText = formatLightTime(dist1);
+    updateDistanceBar(dist1);
   } else {
     // Mode 2: Absolute distance BETWEEN two selections
     const dist2 = getDistanceValue(val2);
@@ -110,6 +129,7 @@ function launchCalculation() {
     // .toFixed(2) solves that weird floating point precision bug automatically
     resultValue.innerText = `${absoluteDifference.toFixed(2)} AU`;
     resultLightTime.innerText = formatLightTime(absoluteDifference);
+    updateDistanceBar(absoluteDifference);
   }
 
   // Make the hidden result window visible smoothly on the layout grid
