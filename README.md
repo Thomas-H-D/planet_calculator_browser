@@ -27,7 +27,7 @@ Since there are no dependencies or build tools, running it is instant:
 
 ## 📂 Project Structure
 
-```
+```text
 planet_calculator_browser/
 ├── index.html   # App layout and semantic markup
 ├── style.css    # Deep-space theme, glowing card, and parallax starfield
