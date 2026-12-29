@@ -1,6 +1,6 @@
 # Cosmic Distance Calculator 🚀
 
-An interactive, pure vanilla HTML/CSS/JS web app that calculates absolute planetary distances in **Astronomical Units (AU)**, converts them into **light-time travel**, and visualizes how far they stretch compared to Pluto's orbit—all floating over a gently drifting, parallax starfield.
+An interactive HTML/CSS/JS web app that calculates absolute planetary distances in **Astronomical Units (AU)**, converts them into **light-time travel**, and visualizes how far they stretch compared to Pluto's orbit—all floating over a gently drifting, parallax starfield.
 
 ## ✨ Features
 
@@ -27,9 +27,13 @@ Since there are no dependencies or build tools, running it is instant:
 
 ## 📂 Project Structure
 
-```text
 planet_calculator_browser/
 ├── index.html   # App layout and semantic markup
 ├── style.css    # Deep-space theme, glowing card, and parallax starfield
 ├── app.js       # Planet/group data, math logic, and DOM updates
 └── README.md    # You are here!
+
+## 🌱 Why I Built This
+A fun personal project for practicing clean vanilla JavaScript, porting Ruby data concepts to the browser, and building a consistent GitHub commit habit—one.
+
+**To infinity and beyond!** 🌌
