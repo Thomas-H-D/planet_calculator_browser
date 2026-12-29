@@ -34,6 +34,6 @@ planet_calculator_browser/
 └── README.md    # You are here!
 
 ## 🌱 Why I Built This
-A fun personal project for practicing clean vanilla JavaScript, porting Ruby data concepts to the browser, and building a consistent GitHub commit habit—one.
+A fun personal project for practicing clean vanilla JavaScript, porting Ruby data concepts to the browser and building a consistent GitHub commit habit.
 
 **To infinity and beyond!** 🌌
