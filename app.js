@@ -13,6 +13,13 @@ const GROUPINGS = {
   the_outer_limits: ["Saturn", "Pluto"]
 };
 
+const TRAVEL_SPEEDS = {
+  car:     { label: "🚗 Road trip (100 km/h)",     kmh: 100 },
+  walk:    { label: "🚶 Walking (5 km/h)",         kmh: 5 },
+  jet:     { label: "✈️ Passenger jet (900 km/h)", kmh: 900 },
+  voyager: { label: "🛰️ Voyager probe (61,000 km/h)", kmh: 61000 }
+};
+
 // ==========================================================================
 // 2. DOM ELEMENT TARGETS
 // ==========================================================================
@@ -25,7 +32,8 @@ const resultValue   = document.getElementById("result-value");
 const resultLightTime = document.getElementById("result-light-time");
 const distanceBarFill  = document.getElementById("distance-bar-fill");
 const distanceBarLabel = document.getElementById("distance-bar-label");
-const funTravelFact = document.getElementById("fun-travel-fact");
+const speedChoiceSelect = document.getElementById("speed-choice");
+const funTravelFact     = document.getElementById("fun-travel-fact");
 
 // Helper function to turn "terrestrial_trio" into "Terrestrial Trio"
 function formatLabel(key) {
@@ -58,17 +66,22 @@ function updateDistanceBar(au) {
   }
 }
 
-// Helper function to estimate road-trip time at 100 km/h (roughly 149.6M km per AU)
-function formatRoadTripTime(au) {
+// Helper function to estimate road-trip time at various speeds
+function formatTravelFact(au, speedKey) {
   const KM_PER_AU = 149597870.7;
+  const mode = TRAVEL_SPEEDS[speedKey] || TRAVEL_SPEEDS.car;
   const totalKm = au * KM_PER_AU;
-  const hours = totalKm / 100; // 100 km/h highway cruise
+  const hours = totalKm / mode.kmh;
   const years = hours / (24 * 365.25);
 
   if (years < 1) {
-    return `🚗 Road trip at 100 km/h: ~${Math.round(years * 12)} months`;
+    const months = years * 12;
+    if (months < 1) {
+      return `${mode.label}: ~${Math.round(hours / 24).toLocaleString()} days`;
+    }
+    return `${mode.label}: ~${Math.round(months).toLocaleString()} months`;
   }
-  return `🚗 Road trip at 100 km/h: ~${Math.round(years).toLocaleString()} years`;
+  return `${mode.label}: ~${Math.round(years).toLocaleString()} years`;
 }
 
 // ==========================================================================
@@ -126,6 +139,7 @@ function launchCalculation() {
 
   const dist1 = getDistanceValue(val1);
   const label1 = formatLabel(val1);
+  const speedKey = speedChoiceSelect.value;
 
   if (!val2) {
     // Mode 1: Single item query mode
@@ -133,6 +147,7 @@ function launchCalculation() {
     resultValue.innerText = `${dist1.toFixed(2)} AU`;
     resultLightTime.innerText = formatLightTime(dist1);
     updateDistanceBar(dist1);
+    funTravelFact.innerText = formatTravelFact(dist1, speedKey);
   } else {
     // Mode 2: Absolute distance BETWEEN two selections
     const dist2 = getDistanceValue(val2);
@@ -144,10 +159,8 @@ function launchCalculation() {
     resultValue.innerText = `${absoluteDifference.toFixed(2)} AU`;
     resultLightTime.innerText = formatLightTime(absoluteDifference);
     updateDistanceBar(absoluteDifference);
+    funTravelFact.innerText = formatTravelFact(absoluteDifference, speedKey);
   }
-
-  // Make the hidden result window visible smoothly on the layout grid
-  resultBox.classList.remove("hidden");
 }
 
 // ==========================================================================

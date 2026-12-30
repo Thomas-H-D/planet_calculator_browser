@@ -142,6 +142,7 @@ label {
 /* Color codes the label headers like our preview */
 label[for="choice1"] { color: #a5b4fc; }
 label[for="choice2"] { color: #67e8f9; }
+label[for="speed-choice"] { color: #c4b5fd; }
 
 select {
   width: 100%;
