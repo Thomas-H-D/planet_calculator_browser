@@ -25,6 +25,7 @@ const resultValue   = document.getElementById("result-value");
 const resultLightTime = document.getElementById("result-light-time");
 const distanceBarFill  = document.getElementById("distance-bar-fill");
 const distanceBarLabel = document.getElementById("distance-bar-label");
+const funTravelFact = document.getElementById("fun-travel-fact");
 
 // Helper function to turn "terrestrial_trio" into "Terrestrial Trio"
 function formatLabel(key) {
@@ -55,6 +56,19 @@ function updateDistanceBar(au) {
   } else {
     distanceBarLabel.innerText = `${rawPercent.toFixed(1)}% of Pluto's orbit (${PLUTO_AU} AU)`;
   }
+}
+
+// Helper function to estimate road-trip time at 100 km/h (roughly 149.6M km per AU)
+function formatRoadTripTime(au) {
+  const KM_PER_AU = 149597870.7;
+  const totalKm = au * KM_PER_AU;
+  const hours = totalKm / 100; // 100 km/h highway cruise
+  const years = hours / (24 * 365.25);
+
+  if (years < 1) {
+    return `🚗 Road trip at 100 km/h: ~${Math.round(years * 12)} months`;
+  }
+  return `🚗 Road trip at 100 km/h: ~${Math.round(years).toLocaleString()} years`;
 }
 
 // ==========================================================================
