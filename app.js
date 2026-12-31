@@ -155,12 +155,14 @@ function launchCalculation() {
     const absoluteDifference = Math.abs(dist1 - dist2);
 
     resultTitle.innerText = `Distance from ${label1} to ${label2}`;
-    // .toFixed(2) solves that weird floating point precision bug automatically
-    resultValue.innerText = `${absoluteDifference.toFixed(2)} AU`;
+resultValue.innerText = `${absoluteDifference.toFixed(2)} AU`;
     resultLightTime.innerText = formatLightTime(absoluteDifference);
     updateDistanceBar(absoluteDifference);
     funTravelFact.innerText = formatTravelFact(absoluteDifference, speedKey);
   }
+
+  // Make the hidden result window visible smoothly on the layout grid
+  resultBox.classList.remove("hidden");
 }
 
 // ==========================================================================
