@@ -2,6 +2,7 @@
 // 1. DATA STRUCTURES (Ported from your Ruby Hash models)
 // ==========================================================================
 const PLANETS = {
+  Sun: 0.00,
   Mercury: 0.39, Venus: 0.72, Earth: 1.00, Mars: 1.52,
   Jupiter: 5.20, Saturn: 9.58, Uranus: 19.22, Neptune: 30.05, Pluto: 39.48
 };
@@ -102,10 +103,11 @@ function populateMenus() {
     choice2Select.add(option2);
   });
 
-  // Add individual standalone planets
+// Add individual standalone celestial objects (Sun + planets)
   planetKeys.forEach(planet => {
-    const option1 = new Option(`🪐 Planet: ${planet}`, planet);
-    const option2 = new Option(`🪐 Planet: ${planet}`, planet);
+    const emojiLabel = planet === "Sun" ? `☀️ Star: ${planet}` : `🪐 Planet: ${planet}`;
+    const option1 = new Option(emojiLabel, planet);
+    const option2 = new Option(emojiLabel, planet);
     choice1Select.add(option1);
     choice2Select.add(option2);
   });
@@ -120,7 +122,7 @@ function getDistanceValue(selection) {
   if (GROUPINGS[selection]) {
     // JavaScript alternative to Ruby's .sum array loop method
     return GROUPINGS[selection].reduce((total, planet) => total + PLANETS[planet], 0);
-  } else if (PLANETS[selection]) {
+  } else if (PLANETS[selection] !== undefined) {
     return PLANETS[selection];
   }
   return null;
