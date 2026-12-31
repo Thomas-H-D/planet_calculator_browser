@@ -170,3 +170,10 @@ resultValue.innerText = `${absoluteDifference.toFixed(2)} AU`;
 // ==========================================================================
 document.addEventListener("DOMContentLoaded", populateMenus);
 calculateBtn.addEventListener("click", launchCalculation);
+
+// Auto-update the travel fact when switching Travel Mode (only if a result is already showing)
+speedChoiceSelect.addEventListener("change", () => {
+  if (!resultBox.classList.contains("hidden") && choice1Select.value) {
+    launchCalculation();
+  }
+});
